@@ -11,9 +11,15 @@ export type { IAudiomSource } from './AudiomSource';
 
 export { StepSize } from './StepSize';
 
-export { AudiomMessageHandler } from './AudiomMessages';
+export { AudiomMessageHandler, AudiomOutboundEventType, AudiomInboundCommandType, AudiomErrorCode } from './AudiomMessages';
 export type {
   AudiomOutboundMessage,
+  AudiomInboundCommand,
+  IFeaturesPayload,
+  IWorldInfoPayload,
+  IViewChangedPayload,
+  IHostActionPayload,
+  IAudiomErrorPayload,
 } from './AudiomMessages';
 
 export * from './expressions';
