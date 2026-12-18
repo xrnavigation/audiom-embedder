@@ -1,0 +1,6 @@
+{
+	"id": "embed-config-geoquad-position",
+	"category": "Fixed",
+	"summary": "Serialize a plain visual base-layer position as GeoQuad JSON instead of [object Object].",
+	"details": "AudiomEmbedConfig copies visual base-layer corners into GeoQuad instances. JSON and Immutable records satisfy IGeoQuad but do not have GeoQuad.toString()."
+}

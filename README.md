@@ -228,6 +228,24 @@ handler.removeAllListeners();
 handler.dispose();
 ```
 
+## Enabling sounds from the host
+
+After the user completes the host's configuration, call:
+
+```typescript
+handler.enableSounds(iframe, 'https://www.audiom.net');
+```
+
+The iframe URL must enable the API with an appropriate `allowedOrigins` value.
+This command preserves speech mode and keyboard focus. Browser audio policies
+may still require a gesture inside the iframe; keep Audiom's enable-sounds
+control available. Rejected activation uses the existing `error` event.
+
+`getFeatures` and `getWorldInfo` take an optional correlation id. The embed
+echoes it on `features`, `worldInfo`, and on `error` when a request fails.
+`viewChanged` reports the visual camera, and `hostAction` reports
+Control+Shift+Enter on the audio map.
+
 ## Full Configuration Example
 
 ```typescript

@@ -63,6 +63,59 @@ describe('AudiomMessageHandler', () => {
 
   // ── Event Listeners ──────────────────────────────────────────────
 
+  it('posts enableSounds to the requested iframe and exact target origin', () => {
+    const post = vi.fn();
+    handler.enableSounds(createIframe(post), 'https://www.audiom.net');
+    expect(post).toHaveBeenCalledWith(
+      { type: AudiomInboundCommandType.EnableSounds },
+      'https://www.audiom.net'
+    );
+  });
+
+  it('posts getFeatures and getWorldInfo, including a correlation id only when supplied', () => {
+    const post = vi.fn();
+    const iframe = createIframe(post);
+    handler.getFeatures(iframe, 'https://www.audiom.net');
+    handler.getFeatures(iframe, 'https://www.audiom.net', 'print-1');
+    handler.getWorldInfo(iframe, 'https://www.audiom.net', 'world-1');
+    expect(post).toHaveBeenNthCalledWith(1, { type: AudiomInboundCommandType.GetFeatures }, 'https://www.audiom.net');
+    expect(post).toHaveBeenNthCalledWith(2, { type: AudiomInboundCommandType.GetFeatures, id: 'print-1' }, 'https://www.audiom.net');
+    expect(post).toHaveBeenNthCalledWith(3, { type: AudiomInboundCommandType.GetWorldInfo, id: 'world-1' }, 'https://www.audiom.net');
+  });
+
+  it('delivers features, world info, view changes, host actions, and an echoed error id', () => {
+    const features = vi.fn();
+    const worldInfo = vi.fn();
+    const viewChanged = vi.fn();
+    const hostAction = vi.fn();
+    const error = vi.fn();
+    handler.on(AudiomOutboundEventType.Features, features);
+    handler.on(AudiomOutboundEventType.WorldInfo, worldInfo);
+    handler.on(AudiomOutboundEventType.ViewChanged, viewChanged);
+    handler.on(AudiomOutboundEventType.HostAction, hostAction);
+    handler.on(AudiomOutboundEventType.Error, error);
+
+    dispatchMessage({
+      type: 'features',
+      id: 'print-1',
+      payload: { geojson: { type: 'FeatureCollection', features: [] } }
+    });
+    dispatchMessage({
+      type: 'worldInfo',
+      id: 'world-1',
+      payload: { bbox: [0, 1, 2, 3], crs: 'EPSG:4326', mapType: 'travel', featureCount: 4 }
+    });
+    dispatchMessage({ type: 'viewChanged', payload: { bounds: [-1, -2, 3, 4], zoom: 12 } });
+    dispatchMessage({ type: 'hostAction', payload: { position: [10, 20], orientation: 90 } });
+    dispatchMessage({ type: 'error', id: 'print-1', payload: { code: AudiomErrorCode.NOT_READY, message: 'Map is not ready' } });
+
+    expect(features).toHaveBeenCalledWith({ id: 'print-1', geojson: { type: 'FeatureCollection', features: [] } });
+    expect(worldInfo).toHaveBeenCalledWith({ id: 'world-1', bbox: [0, 1, 2, 3], crs: 'EPSG:4326', mapType: 'travel', featureCount: 4 });
+    expect(viewChanged).toHaveBeenCalledWith({ bounds: [-1, -2, 3, 4], zoom: 12 });
+    expect(hostAction).toHaveBeenCalledWith({ position: [10, 20], orientation: 90 });
+    expect(error).toHaveBeenCalledWith({ id: 'print-1', code: AudiomErrorCode.NOT_READY, message: 'Map is not ready' });
+  });
+
   describe('on / off', () => {
     it('dispatches payload to a registered listener', () => {
       const cb = vi.fn();

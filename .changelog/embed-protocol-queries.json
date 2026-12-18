@@ -1,0 +1,6 @@
+{
+	"id": "embed-protocol-queries",
+	"category": "Added",
+	"summary": "Request loaded map geometry and world info, and hear view and host-action events.",
+	"details": "AudiomMessageHandler sends getFeatures and getWorldInfo with an optional correlation id. Listeners receive features, worldInfo, viewChanged, and hostAction. An echoed id on error is included in the listener argument."
+}

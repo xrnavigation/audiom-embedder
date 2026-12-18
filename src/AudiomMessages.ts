@@ -18,6 +18,14 @@ export enum AudiomOutboundEventType {
   FeatureSelected = 'featureSelected',
   /** Response to a getState query */
   StateChanged = 'stateChanged',
+  /** Response to getFeatures: the loaded map as GeoJSON */
+  Features = 'features',
+  /** Loaded extent and declared coordinate reference system */
+  WorldInfo = 'worldInfo',
+  /** Visual camera viewport, independent of the avatar */
+  ViewChanged = 'viewChanged',
+  /** Deliberate host action from the audio map */
+  HostAction = 'hostAction',
   /** An error occurred processing an inbound command */
   Error = 'error'
 }
@@ -78,6 +86,39 @@ export interface IStateChangedPayload {
 export interface IAudiomErrorPayload {
   code: AudiomErrorCode;
   message: string;
+  /** Echoed when the failed request supplied an id. */
+  id?: string;
+}
+
+/** Loaded map export. `geojson` is an object, not a JSON string. */
+export interface IFeaturesPayload {
+  geojson: Record<string, unknown>;
+  /** Echoed request id, when the parent supplied one. */
+  id?: string;
+}
+
+/** Loaded-data extent in the declared CRS, not the host camera extent. */
+export interface IWorldInfoPayload {
+  bbox: [number, number, number, number] | [number, number, number, number, number, number];
+  crs: string | null;
+  mapType: string;
+  featureCount: number;
+  /** Echoed request id, when the parent supplied one. */
+  id?: string;
+}
+
+/** Visual camera viewport in geographic coordinates. */
+export interface IViewChangedPayload {
+  /** [west, south, east, north]. May cross the antimeridian. */
+  bounds: [number, number, number, number];
+  zoom: number;
+}
+
+/** Control+Shift+Enter on the audio map. The host chooses the application behavior. */
+export interface IHostActionPayload {
+  position: [number, number];
+  /** Degrees clockwise from north. */
+  orientation: number;
 }
 
 // ─── Outbound Message Union ────────────────────────────────────────────
@@ -89,7 +130,11 @@ export type AudiomOutboundMessage =
   | { type: AudiomOutboundEventType.FeatureExited; payload: IFeatureExitedPayload }
   | { type: AudiomOutboundEventType.FeatureSelected; payload: IFeatureSelectedPayload }
   | { type: AudiomOutboundEventType.StateChanged; payload: IStateChangedPayload }
-  | { type: AudiomOutboundEventType.Error; payload: IAudiomErrorPayload };
+  | { type: AudiomOutboundEventType.Features; id?: string; payload: Omit<IFeaturesPayload, 'id'> }
+  | { type: AudiomOutboundEventType.WorldInfo; id?: string; payload: Omit<IWorldInfoPayload, 'id'> }
+  | { type: AudiomOutboundEventType.ViewChanged; payload: IViewChangedPayload }
+  | { type: AudiomOutboundEventType.HostAction; payload: IHostActionPayload }
+  | { type: AudiomOutboundEventType.Error; id?: string; payload: Omit<IAudiomErrorPayload, 'id'> };
 
 // ─── Inbound Command Types (Parent → Embed) ───────────────────────────
 
@@ -97,6 +142,8 @@ export type AudiomOutboundMessage =
  * Command types sent from the parent window to the embedded Audiom map
  */
 export enum AudiomInboundCommandType {
+  /** Enable sounds without moving focus or changing the selected speech mode. */
+  EnableSounds = 'enableSounds',
   /** Move the avatar to a specific position */
   MoveAvatar = 'moveAvatar',
   /** Query the current avatar position */
@@ -106,7 +153,11 @@ export enum AudiomInboundCommandType {
   /** Set feature type filters */
   SetFilters = 'setFilters',
   /** Execute an Audiom keyboard command programmatically */
-  ExecuteCommand = 'executeCommand'
+  ExecuteCommand = 'executeCommand',
+  /** Request the loaded map as GeoJSON. Does not move the avatar or camera. */
+  GetFeatures = 'getFeatures',
+  /** Request the loaded extent and declared coordinate reference system. */
+  GetWorldInfo = 'getWorldInfo'
 }
 
 // ─── Inbound Payloads ──────────────────────────────────────────────────
@@ -129,11 +180,14 @@ export interface IExecuteCommandPayload {
 // ─── Inbound Command Union ─────────────────────────────────────────────
 
 export type AudiomInboundCommand =
+  | { type: AudiomInboundCommandType.EnableSounds }
   | { type: AudiomInboundCommandType.MoveAvatar; payload: IMoveAvatarPayload }
   | { type: AudiomInboundCommandType.GetState }
   | { type: AudiomInboundCommandType.GetEnclosingFeatures }
   | { type: AudiomInboundCommandType.SetFilters; payload: ISetFiltersPayload }
-  | { type: AudiomInboundCommandType.ExecuteCommand; payload: IExecuteCommandPayload };
+  | { type: AudiomInboundCommandType.ExecuteCommand; payload: IExecuteCommandPayload }
+  | { type: AudiomInboundCommandType.GetFeatures; id?: string }
+  | { type: AudiomInboundCommandType.GetWorldInfo; id?: string };
 
 // ─── Listener Types ────────────────────────────────────────────────────
 
@@ -145,16 +199,30 @@ export interface AudiomEventPayloadMap {
   [AudiomOutboundEventType.PositionChanged]: IPositionChangedPayload;
   [AudiomOutboundEventType.FeatureEntered]: IFeatureEnteredPayload;
   [AudiomOutboundEventType.FeatureExited]: IFeatureExitedPayload;
+  [AudiomOutboundEventType.Features]: IFeaturesPayload;
+  [AudiomOutboundEventType.WorldInfo]: IWorldInfoPayload;
+  [AudiomOutboundEventType.ViewChanged]: IViewChangedPayload;
+  [AudiomOutboundEventType.HostAction]: IHostActionPayload;
   [AudiomOutboundEventType.FeatureSelected]: IFeatureSelectedPayload;
   [AudiomOutboundEventType.StateChanged]: IStateChangedPayload;
   [AudiomOutboundEventType.Error]: IAudiomErrorPayload;
 }
 
 /**
- * Typed listener callback for a specific outbound event
+ * Typed listener callback for a specific outbound event.
+ * Correlation ids travel beside the payload on the wire and are copied onto
+ * the object passed to the listener.
  */
 export type AudiomEventListener<T extends AudiomOutboundEventType> =
   (payload: AudiomEventPayloadMap[T]) => void;
+
+function echoedId(data: { id?: unknown; payload?: unknown }): unknown {
+  if (typeof data.id !== 'string') return data.payload;
+  if (data.payload && typeof data.payload === 'object') {
+    return { ...data.payload, id: data.id };
+  }
+  return { id: data.id };
+}
 
 // ─── Message Handler ───────────────────────────────────────────────────
 
@@ -229,6 +297,11 @@ export class AudiomMessageHandler {
 
   // ── Inbound Commands ───────────────────────────────────────────────
 
+  /** Request sound activation. Browser audio policies may still require a gesture in the iframe. */
+  enableSounds(iframe: HTMLIFrameElement, targetOrigin: string): void {
+    this.postCommand(iframe, { type: AudiomInboundCommandType.EnableSounds }, targetOrigin);
+  }
+
   /**
    * Move the avatar to a specific geographic position.
    */
@@ -280,6 +353,28 @@ export class AudiomMessageHandler {
     }, targetOrigin);
   }
 
+  /**
+   * Request the currently loaded map as GeoJSON. The embed responds with `features`.
+   * This does not move the avatar, camera, or focus.
+   */
+  getFeatures(iframe: HTMLIFrameElement, targetOrigin: string, id?: string): void {
+    this.postCommand(iframe, {
+      type: AudiomInboundCommandType.GetFeatures,
+      ...(id !== undefined ? { id } : {})
+    }, targetOrigin);
+  }
+
+  /**
+   * Request the loaded extent and declared coordinate reference system.
+   * The embed responds with `worldInfo`.
+   */
+  getWorldInfo(iframe: HTMLIFrameElement, targetOrigin: string, id?: string): void {
+    this.postCommand(iframe, {
+      type: AudiomInboundCommandType.GetWorldInfo,
+      ...(id !== undefined ? { id } : {})
+    }, targetOrigin);
+  }
+
   // ── Lifecycle ──────────────────────────────────────────────────────
 
   /**
@@ -312,8 +407,9 @@ export class AudiomMessageHandler {
 
       const listeners = this.listenerMap.get(data.type as AudiomOutboundEventType);
       if (listeners) {
+        const argument = echoedId(data);
         listeners.forEach(listener => {
-          listener(data.payload);
+          listener(argument);
         });
       }
     };
