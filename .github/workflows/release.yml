@@ -45,7 +45,17 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/')
+      # 1.1.2 was published before its tag. A later tag must not fail the
+      # release because that version is already on GitHub Packages.
       - name: Publish to NPM
-        run: npm publish
         env:
-            NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.version.outputs.result }}"
+          if npm publish; then
+            echo "Published @xrnavigation/audiom-embedder@${VERSION}."
+          elif npm view "@xrnavigation/audiom-embedder@${VERSION}" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@xrnavigation/audiom-embedder@${VERSION} is already published."
+          else
+            exit 1
+          fi

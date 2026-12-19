@@ -1,0 +1,5 @@
+{
+	"id": "release-publish-already-published",
+	"kind": "internal",
+	"reason": "The release workflow keeps going when that embedder version is already on GitHub Packages, so tagging 1.1.2 does not fail after the package was published. The published package is unchanged."
+}
