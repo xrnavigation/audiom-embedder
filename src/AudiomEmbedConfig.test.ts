@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { AudiomEmbedConfig } from './AudiomEmbedConfig';
-import { StepSize } from './StepSize';
-import { SourceType } from './AudiomSource';
-import { Coordinates } from './Coordinates';
+import { AudiomEmbedConfig } from './AudiomEmbedConfig.js';
+import { StepSize } from './StepSize.js';
+import { SourceType } from './AudiomSource.js';
+import { Coordinates } from './Coordinates.js';
 
 describe('AudiomEmbedConfig', () => {
   describe('dynamic', () => {

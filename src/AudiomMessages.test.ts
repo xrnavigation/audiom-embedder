@@ -4,8 +4,8 @@ import {
   AudiomOutboundEventType,
   AudiomInboundCommandType,
   AudiomErrorCode,
-} from './AudiomMessages';
-import { Coordinates } from './Coordinates';
+} from './AudiomMessages.js';
+import { Coordinates } from './Coordinates.js';
 
 // ── Minimal window/MessageEvent shim for Node environment ───────────
 

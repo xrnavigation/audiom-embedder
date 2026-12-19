@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { field, and, or, not, raw, FieldRef } from './AttributeFilter';
-import { ComparisonOp, LogicalOp } from './Expression';
+import { field, and, or, not, raw, FieldRef } from './AttributeFilter.js';
+import { ComparisonOp, LogicalOp } from './Expression.js';
 
 describe('field()', () => {
   it('returns a FieldRef', () => {

@@ -4,8 +4,8 @@ import {
   SpatialRelationship,
   GeometryType,
   DistanceUnit
-} from './spatial/EsriSpatialFilter';
-import type { EsriEnvelope, EsriPoint } from './spatial/EsriSpatialFilter';
+} from './spatial/EsriSpatialFilter.js';
+import type { EsriEnvelope, EsriPoint } from './spatial/EsriSpatialFilter.js';
 
 describe('SpatialFilter', () => {
   describe('static builders', () => {

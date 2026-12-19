@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Coordinates } from './Coordinates';
+import { Coordinates } from './Coordinates.js';
 
 describe('Coordinates', () => {
   describe('create', () => {

@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { AudiomSource, SourceType, MapType } from './AudiomSource';
-import { field } from './expressions/AttributeFilter';
-import { orderBy, SortOrder } from './expressions/QueryOptions';
-import { bbox } from './expressions/spatial/BoundingBox';
-import { DateTimeInstant, DateTimeInterval } from './expressions/temporal/DateTimeFilter';
-import { OverpassAroundFilter } from './expressions/spatial/OverpassSpatialFilter';
-import { OverpassElementType } from './expressions/SourceTypeSerializer';
+import { AudiomSource, SourceType, MapType } from './AudiomSource.js';
+import { field } from './expressions/AttributeFilter.js';
+import { orderBy, SortOrder } from './expressions/QueryOptions.js';
+import { bbox } from './expressions/spatial/BoundingBox.js';
+import { DateTimeInstant, DateTimeInterval } from './expressions/temporal/DateTimeFilter.js';
+import { OverpassAroundFilter } from './expressions/spatial/OverpassSpatialFilter.js';
+import { OverpassElementType } from './expressions/SourceTypeSerializer.js';
 
 describe('AudiomSource', () => {
   describe('constructor', () => {

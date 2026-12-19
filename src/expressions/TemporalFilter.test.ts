@@ -6,7 +6,7 @@ import {
   CompoundIntervalUnit,
   interval,
   intervalToString
-} from './temporal/EsriTemporalFilter';
+} from './temporal/EsriTemporalFilter.js';
 
 describe('TimeInstant', () => {
   it('fromEpochMs() stores epoch ms', () => {

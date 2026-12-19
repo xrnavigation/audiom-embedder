@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { SortOrder, orderBy, orderByFieldsToString } from './QueryOptions';
-import type { PaginationOptions } from './QueryOptions';
+import { SortOrder, orderBy, orderByFieldsToString } from './QueryOptions.js';
+import type { PaginationOptions } from './QueryOptions.js';
 
 describe('SortOrder enum', () => {
   it('maps to SQL keywords', () => {

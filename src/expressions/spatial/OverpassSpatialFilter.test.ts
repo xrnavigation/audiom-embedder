@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { OverpassAroundFilter } from './OverpassSpatialFilter';
+import { OverpassAroundFilter } from './OverpassSpatialFilter.js';
 
 describe('OverpassAroundFilter', () => {
   describe('aroundPoint', () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { toEsriSql } from './EsriSqlSerializer';
-import { field, and, or, not, raw } from '../AttributeFilter';
+import { toEsriSql } from './EsriSqlSerializer.js';
+import { field, and, or, not, raw } from '../AttributeFilter.js';
 
 describe('toEsriSql', () => {
   describe('comparison', () => {

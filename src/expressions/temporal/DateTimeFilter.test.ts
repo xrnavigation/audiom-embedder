@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DateTimeInstant, DateTimeInterval, toRfc3339 } from './DateTimeFilter';
+import { DateTimeInstant, DateTimeInterval, toRfc3339 } from './DateTimeFilter.js';
 
 describe('toRfc3339', () => {
   it('formats a Date as RFC 3339 UTC string', () => {

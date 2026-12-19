@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { AudiomEmbedConfig, FilterMode, VisualStyle } from './AudiomEmbedConfig';
-import { StepSize } from './StepSize';
-import { SourceType, MapType } from './AudiomSource';
-import { Coordinates } from './Coordinates';
-import { GeoQuad } from './GeoQuad';
-import { field } from './expressions/AttributeFilter';
+import { AudiomEmbedConfig, FilterMode, VisualStyle } from './AudiomEmbedConfig.js';
+import { StepSize } from './StepSize.js';
+import { SourceType, MapType } from './AudiomSource.js';
+import { Coordinates } from './Coordinates.js';
+import { GeoQuad } from './GeoQuad.js';
+import { field } from './expressions/AttributeFilter.js';
 
 describe('AudiomEmbedConfig query parameters', () => {
   describe('toQueryParams', () => {

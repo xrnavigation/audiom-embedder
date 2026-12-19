@@ -1,4 +1,4 @@
-import { Coordinates, ICoordinates } from './Coordinates';
+import { Coordinates, ICoordinates } from './Coordinates.js';
 
 /**
  * Interface for a geographic quadrilateral defined by 4 corner coordinates

@@ -10,8 +10,8 @@
  * @see https://docs.ogc.org/is/21-065r2/21-065r2.html
  */
 
-import { Expression, ExpressionType, ComparisonExpr, LogicalExpr, LikeExpr, InExpr, BetweenExpr, IsNullExpr, LiteralValue } from '../Expression';
-import { toRfc3339 } from '../temporal/DateTimeFilter';
+import { Expression, ExpressionType, ComparisonExpr, LogicalExpr, LikeExpr, InExpr, BetweenExpr, IsNullExpr, LiteralValue } from '../Expression.js';
+import { toRfc3339 } from '../temporal/DateTimeFilter.js';
 
 // ── CQL2 keyword constants ──────────────────────────────────────────
 

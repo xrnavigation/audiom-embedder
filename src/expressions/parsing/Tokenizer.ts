@@ -15,7 +15,7 @@ import {
   DIGIT_OR_DOT_PATTERN,
   WORD_START_PATTERN,
   WORD_CHAR_PATTERN,
-} from './Constants';
+} from './Constants.js';
 
 export class Tokenizer {
   private readonly input: string;

@@ -5,7 +5,7 @@
  * Overpass bounding box filter formats.
  */
 
-import type { EsriEnvelope } from './EsriSpatialFilter';
+import type { EsriEnvelope } from './EsriSpatialFilter.js';
 
 // ── BoundingBox type ────────────────────────────────────────────────
 

@@ -15,7 +15,7 @@
  * @see https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL
  */
 
-import { Expression, ExpressionType, ComparisonOp, LogicalOp, LiteralValue } from '../Expression';
+import { Expression, ExpressionType, ComparisonOp, LogicalOp, LiteralValue } from '../Expression.js';
 
 /**
  * Error thrown when an expression cannot be represented in Overpass QL.

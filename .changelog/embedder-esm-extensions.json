@@ -1,0 +1,6 @@
+{
+	"id": "embedder-esm-extensions",
+	"category": "Fixed",
+	"summary": "Experience Builder can bundle the published embedder package.",
+	"details": "Relative imports in the ESM build now include the .js extension, including barrel index.js paths. Webpack refuses extensionless imports when package.json sets type to module."
+}

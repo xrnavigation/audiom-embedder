@@ -3,7 +3,7 @@ import {
   ComparisonOp,
   LogicalOp,
   ExpressionType,
-} from './Expression';
+} from './Expression.js';
 import type {
   ComparisonExpr,
   LogicalExpr,
@@ -14,7 +14,7 @@ import type {
   IsNullExpr,
   RawExpr,
   Expression,
-} from './Expression';
+} from './Expression.js';
 
 describe('Expression AST types', () => {
   it('ComparisonExpr has the correct shape', () => {

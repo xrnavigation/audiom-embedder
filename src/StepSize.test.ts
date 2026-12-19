@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { StepSize, StepSizeUnit } from './StepSize';
+import { StepSize, StepSizeUnit } from './StepSize.js';
 
 describe('StepSize', () => {
   describe('Factory Methods', () => {

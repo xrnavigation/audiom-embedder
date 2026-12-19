@@ -46,7 +46,7 @@ import {
   BetweenExpr,
   IsNullExpr,
   RawExpr
-} from './Expression';
+} from './Expression.js';
 
 // ── Field reference builder ─────────────────────────────────────────
 

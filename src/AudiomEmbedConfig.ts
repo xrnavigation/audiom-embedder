@@ -1,7 +1,7 @@
-import { StepSize } from './StepSize';
-import { AudiomSource, IAudiomSource } from './AudiomSource';
-import { GeoQuad, type IGeoQuad } from './GeoQuad';
-import { Coordinates } from './Coordinates';
+import { StepSize } from './StepSize.js';
+import { AudiomSource, IAudiomSource } from './AudiomSource.js';
+import { GeoQuad, type IGeoQuad } from './GeoQuad.js';
+import { Coordinates } from './Coordinates.js';
 
 /**
  * Visual style options for map rendering

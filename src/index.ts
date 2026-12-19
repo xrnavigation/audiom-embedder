@@ -1,17 +1,17 @@
 // Main exports for the audiom-embedder package
 
-export { AudiomEmbedConfig } from './AudiomEmbedConfig';
-export type { IAudiomEmbedConfig } from './AudiomEmbedConfig';
+export { AudiomEmbedConfig } from './AudiomEmbedConfig.js';
+export type { IAudiomEmbedConfig } from './AudiomEmbedConfig.js';
 
-export { Coordinates } from './Coordinates';
-export type { ICoordinates } from './Coordinates';
+export { Coordinates } from './Coordinates.js';
+export type { ICoordinates } from './Coordinates.js';
 
-export { AudiomSource } from './AudiomSource';
-export type { IAudiomSource } from './AudiomSource';
+export { AudiomSource } from './AudiomSource.js';
+export type { IAudiomSource } from './AudiomSource.js';
 
-export { StepSize } from './StepSize';
+export { StepSize } from './StepSize.js';
 
-export { AudiomMessageHandler, AudiomOutboundEventType, AudiomInboundCommandType, AudiomErrorCode } from './AudiomMessages';
+export { AudiomMessageHandler, AudiomOutboundEventType, AudiomInboundCommandType, AudiomErrorCode } from './AudiomMessages.js';
 export type {
   AudiomOutboundMessage,
   AudiomInboundCommand,
@@ -20,6 +20,6 @@ export type {
   IViewChangedPayload,
   IHostActionPayload,
   IAudiomErrorPayload,
-} from './AudiomMessages';
+} from './AudiomMessages.js';
 
-export * from './expressions';
+export * from './expressions/index.js';

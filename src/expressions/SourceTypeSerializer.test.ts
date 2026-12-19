@@ -4,14 +4,14 @@ import {
   toOgcParams,
   toOverpassQuery,
   OverpassElementType,
-} from './SourceTypeSerializer';
-import { field, and } from './AttributeFilter';
-import { SpatialFilter, GeometryType } from './spatial/EsriSpatialFilter';
-import { TimeInstant, TimeExtent } from './temporal/EsriTemporalFilter';
-import { orderBy, SortOrder } from './QueryOptions';
-import { bbox } from './spatial/BoundingBox';
-import { DateTimeInstant, DateTimeInterval } from './temporal/DateTimeFilter';
-import { OverpassAroundFilter } from './spatial/OverpassSpatialFilter';
+} from './SourceTypeSerializer.js';
+import { field, and } from './AttributeFilter.js';
+import { SpatialFilter, GeometryType } from './spatial/EsriSpatialFilter.js';
+import { TimeInstant, TimeExtent } from './temporal/EsriTemporalFilter.js';
+import { orderBy, SortOrder } from './QueryOptions.js';
+import { bbox } from './spatial/BoundingBox.js';
+import { DateTimeInstant, DateTimeInterval } from './temporal/DateTimeFilter.js';
+import { OverpassAroundFilter } from './spatial/OverpassSpatialFilter.js';
 
 // ── Esri params ─────────────────────────────────────────────────────
 

@@ -7,17 +7,17 @@
  * objects.
  */
 
-import { Expression } from './Expression';
-import { toEsriSql } from './serializers/EsriSqlSerializer';
-import { toCql2Text } from './serializers/Cql2Serializer';
-import { toOverpassFilters } from './serializers/OverpassTagSerializer';
-import { SpatialFilter } from './spatial/EsriSpatialFilter';
-import { TimeInstant, TimeExtent } from './temporal/EsriTemporalFilter';
-import { OrderByField, PaginationOptions, SortOrder, orderByFieldsToString } from './QueryOptions';
-import type { BoundingBox } from './spatial/BoundingBox';
-import { toOgcBboxParam, toOverpassBboxFilter } from './spatial/BoundingBox';
-import { DateTimeInstant, DateTimeInterval } from './temporal/DateTimeFilter';
-import type { OverpassAroundFilter } from './spatial/OverpassSpatialFilter';
+import { Expression } from './Expression.js';
+import { toEsriSql } from './serializers/EsriSqlSerializer.js';
+import { toCql2Text } from './serializers/Cql2Serializer.js';
+import { toOverpassFilters } from './serializers/OverpassTagSerializer.js';
+import { SpatialFilter } from './spatial/EsriSpatialFilter.js';
+import { TimeInstant, TimeExtent } from './temporal/EsriTemporalFilter.js';
+import { OrderByField, PaginationOptions, SortOrder, orderByFieldsToString } from './QueryOptions.js';
+import type { BoundingBox } from './spatial/BoundingBox.js';
+import { toOgcBboxParam, toOverpassBboxFilter } from './spatial/BoundingBox.js';
+import { DateTimeInstant, DateTimeInterval } from './temporal/DateTimeFilter.js';
+import type { OverpassAroundFilter } from './spatial/OverpassSpatialFilter.js';
 
 // ── Overpass element types ──────────────────────────────────────────
 

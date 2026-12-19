@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { GeoQuad } from './GeoQuad';
-import { Coordinates } from './Coordinates';
+import { GeoQuad } from './GeoQuad.js';
+import { Coordinates } from './Coordinates.js';
 
 function makeQuad() {
   return new GeoQuad(

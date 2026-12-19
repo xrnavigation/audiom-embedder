@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { toOverpassFilters, UnsupportedOverpassExpressionError } from './OverpassTagSerializer';
-import { field, and, or, not, raw } from '../AttributeFilter';
+import { toOverpassFilters, UnsupportedOverpassExpressionError } from './OverpassTagSerializer.js';
+import { field, and, or, not, raw } from '../AttributeFilter.js';
 
 describe('toOverpassFilters', () => {
   describe('comparison', () => {

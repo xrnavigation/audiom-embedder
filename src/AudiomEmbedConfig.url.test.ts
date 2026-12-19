@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { AudiomEmbedConfig } from './AudiomEmbedConfig';
-import { Coordinates } from './Coordinates';
+import { AudiomEmbedConfig } from './AudiomEmbedConfig.js';
+import { Coordinates } from './Coordinates.js';
 
 describe('AudiomEmbedConfig URL generation', () => {
   describe('toUrl', () => {

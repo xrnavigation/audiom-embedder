@@ -24,10 +24,10 @@ import {
   LogicalOp,
   LiteralValue,
   RawExpr
-} from '../Expression';
+} from '../Expression.js';
 
-import { Token, TokenType } from './Constants';
-import { Tokenizer } from './Tokenizer';
+import { Token, TokenType } from './Constants.js';
+import { Tokenizer } from './Tokenizer.js';
 
 // ── UTC timezone suffix for TIMESTAMP parsing ───────────────────────
 

@@ -1,4 +1,4 @@
-import { Coordinates } from './Coordinates';
+import { Coordinates } from './Coordinates.js';
 
 // ─── Outbound Event Types (Embed → Parent) ────────────────────────────
 

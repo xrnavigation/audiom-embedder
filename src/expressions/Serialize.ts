@@ -8,7 +8,7 @@
  * @deprecated Use `toEsriSql` from `./serializers` instead.
  */
 
-import { toEsriSql } from './serializers/EsriSqlSerializer';
+import { toEsriSql } from './serializers/EsriSqlSerializer.js';
 
 /**
  * Serialize an Expression AST node to an Esri SQL-92 string.

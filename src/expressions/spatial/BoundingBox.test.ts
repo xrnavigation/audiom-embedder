@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { bbox, toOgcBboxParam, toOverpassBboxFilter, toEsriEnvelope } from './BoundingBox';
-import type { BoundingBox } from './BoundingBox';
+import { bbox, toOgcBboxParam, toOverpassBboxFilter, toEsriEnvelope } from './BoundingBox.js';
+import type { BoundingBox } from './BoundingBox.js';
 
 describe('BoundingBox', () => {
   const testBox: BoundingBox = bbox(-122.5, 37.5, -122.0, 38.0);

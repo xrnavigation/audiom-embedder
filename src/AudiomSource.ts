@@ -1,12 +1,12 @@
-import { Expression } from './expressions/Expression';
-import { SpatialFilter } from './expressions/spatial/EsriSpatialFilter';
-import { TimeInstant, TimeExtent } from './expressions/temporal/EsriTemporalFilter';
-import { OrderByField, PaginationOptions } from './expressions/QueryOptions';
-import type { BoundingBox } from './expressions/spatial/BoundingBox';
-import { DateTimeInstant, DateTimeInterval } from './expressions/temporal/DateTimeFilter';
-import { toEsriParams, toOgcParams, toOverpassQuery } from './expressions/SourceTypeSerializer';
-import type { OverpassOutputOptions } from './expressions/SourceTypeSerializer';
-import type { OverpassAroundFilter } from './expressions/spatial/OverpassSpatialFilter';
+import { Expression } from './expressions/Expression.js';
+import { SpatialFilter } from './expressions/spatial/EsriSpatialFilter.js';
+import { TimeInstant, TimeExtent } from './expressions/temporal/EsriTemporalFilter.js';
+import { OrderByField, PaginationOptions } from './expressions/QueryOptions.js';
+import type { BoundingBox } from './expressions/spatial/BoundingBox.js';
+import { DateTimeInstant, DateTimeInterval } from './expressions/temporal/DateTimeFilter.js';
+import { toEsriParams, toOgcParams, toOverpassQuery } from './expressions/SourceTypeSerializer.js';
+import type { OverpassOutputOptions } from './expressions/SourceTypeSerializer.js';
+import type { OverpassAroundFilter } from './expressions/spatial/OverpassSpatialFilter.js';
 
 /**
  * Map type for rendering sources

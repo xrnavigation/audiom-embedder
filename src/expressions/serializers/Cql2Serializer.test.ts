@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { toCql2Text } from './Cql2Serializer';
-import { field, and, or, not, raw } from '../AttributeFilter';
+import { toCql2Text } from './Cql2Serializer.js';
+import { field, and, or, not, raw } from '../AttributeFilter.js';
 
 describe('toCql2Text', () => {
   describe('comparison', () => {

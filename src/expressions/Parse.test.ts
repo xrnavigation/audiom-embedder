@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parse } from './parsing';
-import { toEsriSql } from './serializers/EsriSqlSerializer';
+import { parse } from './parsing/index.js';
+import { toEsriSql } from './serializers/EsriSqlSerializer.js';
 
 describe('parse', () => {
   describe('comparison', () => {
